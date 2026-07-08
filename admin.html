@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICANT — Painel Admin</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section class="admin-login" data-admin-login>
+      <img src="assets/logo.svg" alt="ICANT" />
+      <h1>Painel ICANT</h1>
+      <p>Entre para adicionar, editar, excluir produtos, ver pedidos e responder atendimentos.</p>
+      <form data-login-form>
+        <label>Senha do admin<input type="password" name="password" placeholder="Senha" autocomplete="current-password" required /></label>
+        <button class="primary-button full" type="submit">ENTRAR</button>
+      </form>
+      <a class="ghost-link" href="index.html">Voltar para loja</a>
+    </section>
+
+    <section class="admin-app" data-admin-app hidden>
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="index.html">ICANT</a>
+        <button class="admin-tab active" data-admin-tab="dashboard">DASHBOARD</button>
+        <button class="admin-tab" data-admin-tab="products">PRODUTOS</button>
+        <button class="admin-tab" data-admin-tab="orders">PEDIDOS</button>
+        <button class="admin-tab" data-admin-tab="support">ATENDIMENTO</button>
+        <button class="admin-tab" data-admin-tab="settings">CONFIGURAÇÕES</button>
+        <button class="admin-tab" data-logout>SAIR</button>
+      </aside>
+      <section class="admin-content">
+        <div class="admin-topbar">
+          <div><span class="eyebrow">PAINEL</span><h1 data-admin-title>Dashboard</h1></div>
+          <div class="admin-actions-inline"><a class="outline-button" href="index.html">VER SITE</a><button class="ghost-button" data-save-all>SALVAR</button></div>
+        </div>
+
+        <div class="admin-panel active" data-panel="dashboard">
+          <div class="stats-grid">
+            <article><span>Produtos</span><strong data-stat-products>0</strong></article>
+            <article><span>Pedidos</span><strong data-stat-orders>0</strong></article>
+            <article><span>Atendimentos</span><strong data-stat-tickets>0</strong></article>
+            <article><span>Faturamento fake/registrado</span><strong data-stat-revenue>R$ 0,00</strong></article>
+          </div>
+          <div class="admin-card">
+            <h2>Resumo rápido</h2>
+            <p>Este painel é prático: cadastre produto, suba imagem, altere preço/estoque, veja pedidos e responda atendimentos.</p>
+            <div class="notice"><strong>Aviso:</strong> para produção com segurança real, use Firebase Auth/Firestore e um gateway oficial. Esta versão é estática e pronta para Vercel/GitHub Pages como base funcional.</div>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-panel="products">
+          <div class="admin-grid">
+            <form class="admin-card product-form" data-product-form>
+              <h2 data-product-form-title>Novo produto</h2>
+              <input type="hidden" name="id" />
+              <div class="form-grid two">
+                <label>Nome<input required name="name" /></label>
+                <label>Preço<input required name="price" type="number" min="0" step="0.01" /></label>
+                <label>Categoria<select name="category" required><option value="camisetas">Camisetas</option><option value="calcas">Calças</option><option value="calcados">Calçados</option><option value="acessorios">Acessórios</option></select></label>
+                <label>Estoque<input required name="stock" type="number" min="0" step="1" /></label>
+              </div>
+              <label>Descrição<textarea name="description" rows="3"></textarea></label>
+              <label>Imagem por URL<input name="image" placeholder="https://... ou assets/products/..." /></label>
+              <label>Ou subir imagem do computador<input name="imageFile" type="file" accept="image/*" /></label>
+              <div class="image-preview" data-image-preview><span>Prévia da imagem</span></div>
+              <div class="checkbox-row"><label><input type="checkbox" name="recent" /> Adicionado recentemente</label><label><input type="checkbox" name="featured" /> Destaque</label></div>
+              <div class="form-actions"><button class="primary-button" type="submit">SALVAR PRODUTO</button><button class="ghost-button" type="button" data-product-reset>LIMPAR</button></div>
+            </form>
+            <div class="admin-card product-list-card">
+              <div class="list-head"><h2>Produtos cadastrados</h2><input type="search" placeholder="Buscar..." data-admin-product-search /></div>
+              <div class="admin-list" data-admin-products></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-panel="orders">
+          <div class="admin-card">
+            <h2>Pedidos</h2>
+            <div class="admin-list" data-admin-orders></div>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-panel="support">
+          <div class="admin-card">
+            <h2>Atendimentos</h2>
+            <div class="admin-list" data-admin-tickets></div>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-panel="settings">
+          <form class="admin-card settings-form" data-settings-form>
+            <h2>Configurações da loja</h2>
+            <div class="form-grid two">
+              <label>Nome da loja<input name="storeName" /></label>
+              <label>Frase principal<input name="tagline" /></label>
+              <label>Instagram<input name="instagram" /></label>
+              <label>WhatsApp<input name="whatsapp" placeholder="5531999999999" /></label>
+              <label>E-mail<input name="email" /></label>
+              <label>Frete padrão<input name="shippingFee" type="number" min="0" step="0.01" /></label>
+              <label>Chave PIX<input name="pixKey" placeholder="CPF, e-mail, telefone ou aleatória" /></label>
+              <label>Nome recebedor PIX<input name="pixName" maxlength="25" /></label>
+              <label>Cidade PIX<input name="pixCity" maxlength="15" /></label>
+              <label>Link Mercado Pago/cartão opcional<input name="mercadoPagoLink" /></label>
+              <label>Senha admin<input name="adminPassword" /></label>
+            </div>
+            <button class="primary-button" type="submit">SALVAR CONFIGURAÇÕES</button>
+            <button class="ghost-button" type="button" data-reset-demo>RECRIAR PRODUTOS FAKE</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

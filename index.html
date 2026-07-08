@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICANT — Can’t? Make it happen.</title>
+  <meta name="description" content="ICANT streetwear — loja online premium." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="ICANT Home">ICANT</a>
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a href="#shop">SHOP</a>
+      <a href="#recentes">ADICIONADOS RECENTEMENTE</a>
+      <a href="#archive">ARCHIVE</a>
+      <button class="nav-button" data-support-open>AJUDA</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-open" title="Buscar" aria-label="Buscar produtos">⌕</button>
+      <button class="cart-button" data-cart-open>CARRINHO (<span data-cart-count>0</span>)</button>
+      <button class="mobile-menu-button" data-menu-toggle aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <aside class="mobile-menu" data-mobile-menu>
+    <div class="mobile-menu-top">
+      <strong>ICANT</strong>
+      <button class="icon-button" data-menu-toggle aria-label="Fechar menu">×</button>
+    </div>
+    <a href="#shop" data-menu-link>SHOP</a>
+    <a href="#recentes" data-menu-link>ADICIONADOS RECENTEMENTE</a>
+    <a href="#archive" data-menu-link>ARCHIVE</a>
+    <div class="mobile-cats">
+      <a href="#camisetas" data-menu-link>CAMISETAS <span>›</span></a>
+      <a href="#calcas" data-menu-link>CALÇAS <span>›</span></a>
+      <a href="#calcados" data-menu-link>CALÇADOS <span>›</span></a>
+      <a href="#acessorios" data-menu-link>ACESSÓRIOS <span>›</span></a>
+    </div>
+    <button class="outline-button full" data-support-open>ATENDIMENTO NO APP</button>
+    <div class="mobile-menu-footer">
+      <a data-link-instagram target="_blank" rel="noreferrer">INSTAGRAM</a>
+      <button data-support-open>CONTATO</button>
+      <a href="admin.html">ADMIN</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero" aria-label="ICANT Hero">
+      <img src="assets/petals.svg" class="petals" alt="" />
+      <img src="assets/flower-branch.svg" class="flower-branch" alt="" />
+      <div class="hero-center">
+        <img src="assets/logo.svg" class="hero-logo" alt="Logo ICANT" />
+        <p data-tagline>Can’t? Make it happen.</p>
+        <a class="down" href="#recentes" aria-label="Descer para produtos">↓</a>
+      </div>
+      <div class="hero-links">
+        <a data-link-instagram target="_blank" rel="noreferrer">INSTAGRAM</a>
+        <button data-support-open>CONTATO</button>
+        <button data-support-open>AJUDA</button>
+        <a href="#termos">TERMOS</a>
+      </div>
+      <span class="copyright-top">© ICANT 2025</span>
+    </section>
+
+    <section class="search-bar" data-search-box hidden>
+      <input type="search" placeholder="Buscar por produto, categoria ou preço..." data-search-input />
+      <button class="ghost-button" data-search-clear>LIMPAR</button>
+    </section>
+
+    <section id="shop" class="shop-wrap">
+      <div id="recentes" class="product-section" data-section="recentes">
+        <div class="section-title-row">
+          <h2>ADICIONADOS RECENTEMENTE</h2>
+          <button class="text-link" data-view-all="recentes">VER TUDO</button>
+        </div>
+        <div class="product-grid" data-grid="recentes"></div>
+      </div>
+
+      <div id="camisetas" class="product-section" data-section="camisetas">
+        <div class="section-title-row">
+          <h2>CAMISETAS</h2>
+          <button class="text-link" data-view-all="camisetas">VER TUDO</button>
+        </div>
+        <div class="product-grid" data-grid="camisetas"></div>
+      </div>
+
+      <div id="calcas" class="product-section" data-section="calcas">
+        <div class="section-title-row">
+          <h2>CALÇAS</h2>
+          <button class="text-link" data-view-all="calcas">VER TUDO</button>
+        </div>
+        <div class="product-grid" data-grid="calcas"></div>
+      </div>
+
+      <div id="calcados" class="product-section" data-section="calcados">
+        <div class="section-title-row">
+          <h2>CALÇADOS</h2>
+          <button class="text-link" data-view-all="calcados">VER TUDO</button>
+        </div>
+        <div class="product-grid" data-grid="calcados"></div>
+      </div>
+
+      <div id="acessorios" class="product-section" data-section="acessorios">
+        <div class="section-title-row">
+          <h2>ACESSÓRIOS</h2>
+          <button class="text-link" data-view-all="acessorios">VER TUDO</button>
+        </div>
+        <div class="product-grid" data-grid="acessorios"></div>
+      </div>
+    </section>
+
+    <section id="archive" class="archive-section">
+      <div>
+        <span class="eyebrow">ARCHIVE</span>
+        <h2>Monte seu outfit</h2>
+        <p>Escolha peças da loja e visualize um kit flat-lay limpo antes de comprar.</p>
+      </div>
+      <div class="outfit-builder">
+        <div class="outfit-controls">
+          <label>Parte de cima<select data-outfit-select="camisetas"></select></label>
+          <label>Calça/Shorts<select data-outfit-select="calcas"></select></label>
+          <label>Calçado<select data-outfit-select="calcados"></select></label>
+          <label>Acessório<select data-outfit-select="acessorios"></select></label>
+          <button class="primary-button" data-add-outfit>ADICIONAR OUTFIT AO CARRINHO</button>
+        </div>
+        <div class="outfit-canvas" data-outfit-canvas></div>
+      </div>
+    </section>
+
+    <section class="trust-row">
+      <article><span>⌂</span><strong>PAGAMENTO SEGURO</strong><p>PIX copia e cola com pedido registrado.</p></article>
+      <article><span>▱</span><strong>ENVIO PARA TODO BRASIL</strong><p>Organize frete e regiões no painel.</p></article>
+      <article><span>♺</span><strong>TROCA GARANTIDA</strong><p>Canal interno para atendimento e pós-venda.</p></article>
+      <article><span>♡</span><strong>ATENDIMENTO</strong><p>Suporte no app e botão para WhatsApp.</p></article>
+    </section>
+  </main>
+
+  <footer class="footer" id="termos">
+    <p>© ICANT 2025. TODOS OS DIREITOS RESERVADOS.</p>
+    <a href="admin.html">PAINEL ADMIN</a>
+  </footer>
+
+  <dialog class="product-dialog" data-product-dialog>
+    <button class="dialog-close" data-dialog-close>×</button>
+    <div class="product-dialog-body" data-product-dialog-body></div>
+  </dialog>
+
+  <aside class="cart-drawer" data-cart-drawer>
+    <div class="cart-head">
+      <strong>CARRINHO</strong>
+      <button class="icon-button" data-cart-close aria-label="Fechar carrinho">×</button>
+    </div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong data-cart-subtotal>R$ 0,00</strong></div>
+      <button class="primary-button full" data-checkout-open>FINALIZAR COMPRA</button>
+      <button class="ghost-button full" data-cart-clear>LIMPAR CARRINHO</button>
+    </div>
+  </aside>
+  <div class="overlay" data-overlay></div>
+
+  <dialog class="checkout-dialog" data-checkout-dialog>
+    <button class="dialog-close" data-checkout-close>×</button>
+    <form class="checkout-form" data-checkout-form>
+      <h2>Finalizar compra</h2>
+      <p class="muted">Preencha seus dados. O pedido fica registrado para você acompanhar no painel.</p>
+      <div class="form-grid two">
+        <label>Nome completo<input required name="name" autocomplete="name" /></label>
+        <label>Telefone / WhatsApp<input required name="phone" autocomplete="tel" /></label>
+        <label>E-mail<input required name="email" type="email" autocomplete="email" /></label>
+        <label>CEP<input name="cep" autocomplete="postal-code" /></label>
+      </div>
+      <label>Endereço completo<textarea required name="address" rows="3"></textarea></label>
+      <label>Observação<textarea name="note" rows="2" placeholder="Tamanho, cor, referência, dúvidas..."></textarea></label>
+      <div class="checkout-total"><span>Total</span><strong data-checkout-total>R$ 0,00</strong></div>
+      <div class="payment-options">
+        <label class="radio-card"><input type="radio" name="payment" value="pix" checked /> PIX na hora</label>
+        <label class="radio-card" data-card-link-option><input type="radio" name="payment" value="link" /> Link/cartão</label>
+      </div>
+      <button class="primary-button full" type="submit">GERAR PEDIDO E PAGAMENTO</button>
+    </form>
+    <div class="pix-result" data-pix-result hidden>
+      <h2>Pedido gerado</h2>
+      <p data-order-message></p>
+      <div class="pix-box" data-pix-box hidden>
+        <img alt="QR Code PIX" data-pix-qr />
+        <textarea readonly data-pix-code></textarea>
+        <button class="primary-button" data-copy-pix>COPIAR PIX</button>
+      </div>
+      <a class="outline-button full" data-whatsapp-order target="_blank" rel="noreferrer" hidden>ENVIAR PEDIDO NO WHATSAPP</a>
+      <button class="ghost-button full" data-finish-order>CONCLUIR</button>
+    </div>
+  </dialog>
+
+  <dialog class="support-dialog" data-support-dialog>
+    <button class="dialog-close" data-support-close>×</button>
+    <div class="support-layout">
+      <div>
+        <span class="eyebrow">ATENDIMENTO</span>
+        <h2>Fale com a ICANT</h2>
+        <p class="muted">Abra um chamado dentro do site. Ele aparece no painel admin para você responder.</p>
+        <a class="outline-button" data-whatsapp-support target="_blank" rel="noreferrer" hidden>CHAMAR NO WHATSAPP</a>
+      </div>
+      <form data-support-form class="support-form">
+        <label>Nome<input required name="name" /></label>
+        <label>Contato<input required name="contact" placeholder="WhatsApp ou e-mail" /></label>
+        <label>Assunto<input required name="subject" /></label>
+        <label>Mensagem<textarea required name="message" rows="4"></textarea></label>
+        <button class="primary-button full" type="submit">ENVIAR ATENDIMENTO</button>
+        <p class="success" data-support-success hidden>Chamado enviado. Vamos responder pelo canal informado.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
